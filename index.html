@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【アカウント】アカウントを開設する | AUTOHUNT Help Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:88px}
+
+:root{
+  --blue-dark:  #1140a6;
+  --blue:       #1d4ed8;
+  --blue-mid:   #2563eb;
+  --blue-light: #3b82f6;
+  --blue-pale:  #dbeafe;
+  --blue-bg:    #eff6ff;
+  --blue-bg2:   #e0effe;
+  --amber:      #d97706;
+  --amber-btn:  #f59e0b;
+  --amber-bg:   #fffbeb;
+  --amber-border:#fde68a;
+  --white:      #ffffff;
+  --gray-50:    #f8fafc;
+  --gray-100:   #f1f5f9;
+  --gray-150:   #eaeff5;
+  --gray-200:   #e2e8f0;
+  --gray-300:   #cbd5e1;
+  --gray-400:   #94a3b8;
+  --gray-500:   #64748b;
+  --gray-600:   #475569;
+  --gray-700:   #334155;
+  --gray-800:   #1e293b;
+  --gray-900:   #0f172a;
+  --red-bg:     #fff1f2;
+  --red-border: #fda4af;
+  --green:      #16a34a;
+  --shadow-xs:  0 1px 2px rgba(0,0,0,.05);
+  --shadow-sm:  0 1px 4px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+  --shadow-blue:0 4px 20px rgba(29,78,216,.18);
+  --r:          10px;
+  --r-lg:       16px;
+  --font:       'Noto Sans JP',sans-serif;
+}
+
+body{
+  font-family: var(--font);
+  background: #eef2f7;
+  color: var(--gray-800);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+}
+
+/* ── PROGRESS ── */
+#progress{
+  position:fixed;top:0;left:0;height:3px;z-index:9999;width:0%;
+  background:linear-gradient(90deg,var(--blue-dark),var(--blue-light));
+  box-shadow:0 0 10px rgba(37,99,235,.5);
+  transition:width .1s linear;
+}
+
+/* ── HEADER ── */
+header{
+  position:sticky;top:0;z-index:200;
+  background:rgba(29,78,216,.97);
+  backdrop-filter:blur(16px);
+  height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 36px;
+  box-shadow:0 2px 16px rgba(17,64,166,.3);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+header::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+}
+.logo{
+  display:flex;align-items:center;gap:11px;
+  text-decoration:none;color:#fff;
+  font-size:16px;font-weight:800;letter-spacing:.01em;
+}
+.logo-mark{
+  width:32px;height:32px;
+  background:rgba(255,255,255,.15);
+  border:1.5px solid rgba(255,255,255,.3);
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.logo-sep{width:1px;height:20px;background:rgba(255,255,255,.25);margin:0 3px;}
+.logo-sub{font-size:12.5px;font-weight:400;color:rgba(255,255,255,.75);letter-spacing:.02em;}
+.header-nav{display:flex;gap:4px;}
+.hnav{
+  padding:6px 13px;border-radius:7px;
+  font-size:12.5px;color:rgba(255,255,255,.85);
+  text-decoration:none;font-family:var(--font);
+  transition:background .15s,color .15s;
+}
+.hnav:hover{background:rgba(255,255,255,.15);color:#fff;}
+.hnav-outline{
+  border:1px solid rgba(255,255,255,.3);
+  color:#fff;
+}
+.hnav-outline:hover{background:rgba(255,255,255,.18);}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(160deg,var(--blue-dark) 0%,var(--blue-mid) 55%,#5b9ef9 100%);
+  text-align:center;
+  padding:34px 20px 46px;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.hero-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+}
+.hero h1{
+  color:#fff;font-size:21px;font-weight:700;
+  margin-bottom:20px;position:relative;
+  letter-spacing:.01em;
+}
+.search-wrap{max-width:580px;margin:0 auto;position:relative;}
+.search-wrap input{
+  width:100%;
+  padding:13px 18px 13px 46px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:11px;
+  font-size:14px;font-family:var(--font);
+  color:#fff;outline:none;
+  transition:all .2s;
+  backdrop-filter:blur(8px);
+}
+.search-wrap input:focus{
+  background:rgba(255,255,255,.18);
+  border-color:rgba(255,255,255,.5);
+  box-shadow:0 0 0 3px rgba(255,255,255,.12),0 4px 20px rgba(0,0,0,.15);
+}
+.search-wrap input::placeholder{color:rgba(255,255,255,.55);}
+.s-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.6);}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{
+  background:#fff;border-bottom:1px solid var(--gray-200);
+  padding:10px 36px;font-size:12px;color:var(--gray-500);
+  display:flex;align-items:center;
+}
+.breadcrumb a{color:var(--blue-mid);text-decoration:none;transition:color .15s;}
+.breadcrumb a:hover{color:var(--blue-dark);text-decoration:underline;}
+.bc-sep{margin:0 8px;color:var(--gray-300);}
+
+/* ── LAYOUT ── */
+.page-wrap{
+  display:flex;
+  max-width:1160px;
+  margin:32px auto 80px;
+  gap:26px;
+  padding:0 26px;
+  align-items:flex-start;
+}
+
+/* ── SIDEBAR ── */
+aside{
+  width:230px;flex-shrink:0;
+  position:sticky;top:78px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.s-card{
+  background:#fff;
+  border:1px solid var(--gray-200);
+  border-radius:var(--r);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.s-card-head{
+  background:var(--gray-50);
+  border-bottom:1px solid var(--gray-200);
+  padding:10px 15px;
+  font-size:10.5px;font-weight:700;
+  color:var(--gray-500);letter-spacing:.08em;text-transform:uppercase;
+  display:flex;align-items:center;gap:7px;
+}
+.s-card-head svg{color:var(--blue-mid);}
+.s-card-body{padding:14px 12px;}
+
+.toc-grp{margin-bottom:14px;}
+.toc-grp:last-child{margin-bottom:0;}
+.toc-grp-lbl{
+  font-size:11.5px;font-weight:700;color:var(--blue-mid);
+  display:flex;align-items:center;gap:6px;
+  margin-bottom:6px;padding:0 4px;
+}
+.toc-grp-lbl::before{
+  content:'';width:3px;height:13px;
+  background:linear-gradient(var(--blue),var(--blue-light));
+  border-radius:2px;flex-shrink:0;
+}
+.toc-a{
+  display:block;font-size:12px;
+  color:var(--gray-600);text-decoration:none;
+  padding:4px 10px;border-radius:6px;
+  border-left:2px solid transparent;
+  margin-bottom:2px;
+  transition:all .15s;
+}
+.toc-a:hover{color:var(--blue-mid);background:var(--blue-bg);}
+.toc-a.active{
+  color:var(--blue-mid);background:var(--blue-bg);
+  border-left-color:var(--blue-mid);font-weight:600;
+}
+
+.help-body{padding:18px 16px;}
+.help-icon{
+  width:38px;height:38px;
+  background:linear-gradient(135deg,var(--blue-bg),var(--blue-pale));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:11px;
+  border:1px solid var(--blue-pale);
+}
+.help-body h4{font-size:13px;font-weight:700;color:var(--gray-800);margin-bottom:5px;}
+.help-body p{font-size:12px;color:var(--gray-500);margin-bottom:13px;line-height:1.6;}
+.btn-contact{
+  display:block;text-align:center;
+  border:1.5px solid var(--blue-mid);
+  color:var(--blue-mid);
+  border-radius:8px;padding:8px 12px;
+  font-size:13px;font-weight:700;text-decoration:none;
+  transition:all .18s;font-family:var(--font);
+}
+.btn-contact:hover{background:var(--blue-mid);color:#fff;box-shadow:var(--shadow-blue);}
+
+/* ── MAIN ── */
+main{flex:1;min-width:0;}
+.article{
+  background:#fff;
+  border:1px solid var(--gray-200);
+  border-radius:var(--r-lg);
+  padding:44px 48px;
+  box-shadow:var(--shadow-md);
+  position:relative;overflow:hidden;
+}
+.article::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue-dark),var(--blue-mid),var(--blue-light));
+}
+
+.a-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--blue-bg);border:1px solid var(--blue-pale);
+  color:var(--blue-mid);
+  font-size:11px;font-weight:700;
+  padding:3px 11px;border-radius:20px;
+  margin-bottom:14px;letter-spacing:.04em;
+}
+.a-title{
+  font-size:24px;font-weight:800;
+  color:var(--gray-900);
+  margin-bottom:13px;
+  line-height:1.4;letter-spacing:-.02em;
+}
+.a-meta{
+  display:flex;align-items:center;
+  font-size:12px;color:var(--gray-500);
+  margin-bottom:22px;padding-bottom:22px;
+  border-bottom:1px solid var(--gray-100);
+}
+.m-item{
+  display:flex;align-items:center;gap:5px;
+  padding:0 14px;border-right:1px solid var(--gray-200);
+}
+.m-item:first-child{padding-left:0;}
+.m-item:last-child{border-right:none;}
+.a-lead{
+  font-size:14px;color:var(--gray-600);
+  margin-bottom:32px;line-height:1.85;
+  padding:15px 18px;
+  background:var(--blue-bg);
+  border-left:3px solid var(--blue-mid);
+  border-radius:0 8px 8px 0;
+}
+
+/* ── SECTION ── */
+.sec{margin-bottom:44px;}
+.sec-head{
+  display:flex;align-items:center;gap:13px;
+  padding:13px 18px;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);
+  border-radius:var(--r);
+  margin-bottom:26px;
+  box-shadow:var(--shadow-blue);
+}
+.sec-num{
+  width:29px;height:29px;
+  background:rgba(255,255,255,.2);
+  border:1.5px solid rgba(255,255,255,.35);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:#fff;flex-shrink:0;
+}
+.sec-head h2{font-size:16px;font-weight:700;color:#fff;letter-spacing:.01em;}
+
+/* ── STEP ── */
+.step{
+  display:grid;grid-template-columns:1fr 1fr;gap:22px;
+  align-items:start;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .45s ease,transform .45s ease;
+}
+.step.in{opacity:1;transform:translateY(0);}
+
+.step-lbl{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.step-n{
+  width:25px;height:25px;
+  background:var(--blue-mid);color:#fff;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:700;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(37,99,235,.3);
+}
+.step-lbl h3{font-size:14.5px;font-weight:700;color:var(--gray-900);}
+.step-txt{font-size:13px;color:var(--gray-600);padding-left:34px;line-height:1.8;}
+.step-txt strong{color:var(--gray-800);font-weight:600;}
+
+.sub{margin-bottom:15px;}
+.sub-lbl{display:flex;align-items:center;gap:9px;margin-bottom:5px;}
+.sub-txt{font-size:13px;color:var(--gray-600);padding-left:34px;line-height:1.75;}
+
+.div{border:none;border-top:1px solid var(--gray-100);margin:24px 0;}
+
+/* ── VISUAL MOCKS ── */
+
+/* email */
+.mock{
+  background:#fff;
+  border:1px solid var(--gray-200);
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.mock-bar{
+  background:var(--gray-100);
+  border-bottom:1px solid var(--gray-200);
+  padding:9px 14px;
+  font-size:11px;color:var(--gray-500);
+  display:flex;align-items:center;gap:9px;
+}
+.dots{display:flex;gap:4px;}
+.dot{width:9px;height:9px;border-radius:50%;}
+.mock-body{padding:18px 20px;}
+.mock-body p{font-size:12px;color:var(--gray-700);margin-bottom:10px;line-height:1.7;}
+.email-cta{
+  display:block;
+  background:linear-gradient(135deg,var(--blue),var(--blue-light));
+  color:#fff;text-align:center;padding:10px;
+  border-radius:8px;font-size:12.5px;font-weight:700;
+  text-decoration:none;margin:12px 0;
+  box-shadow:0 3px 12px rgba(37,99,235,.3);
+  transition:opacity .15s,transform .15s;
+}
+.email-cta:hover{opacity:.92;transform:translateY(-1px);}
+.enote{font-size:11px;color:var(--gray-400);line-height:1.55;}
+
+/* form */
+.fmock{background:#fff;border:1px solid var(--gray-200);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);}
+.fmock-head{
+  background:linear-gradient(135deg,var(--blue),var(--blue-light));
+  padding:14px 18px;
+}
+.fmock-head h4{color:#fff;font-size:14.5px;font-weight:700;}
+.fmock-body{padding:16px 18px;}
+.fg{margin-bottom:10px;}
+.fl{font-size:10.5px;color:var(--gray-500);margin-bottom:4px;font-weight:500;}
+.fi{
+  background:var(--gray-50);border:1.5px solid var(--gray-200);
+  border-radius:7px;padding:8px 11px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;
+}
+.fi span{color:var(--gray-700);}
+.fi .x{color:var(--gray-400);cursor:pointer;}
+
+.val-box{
+  background:var(--red-bg);border:1.5px solid var(--red-border);
+  border-radius:7px;padding:10px 12px;margin-bottom:10px;
+}
+.vl{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;color:var(--gray-700);margin-bottom:4px;}
+.vl:last-child{margin-bottom:0;}
+.vl .ck{font-size:12px;flex-shrink:0;margin-top:1px;}
+
+.fa{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;color:var(--gray-700);margin-bottom:12px;line-height:1.55;}
+.fa a{color:var(--blue-mid);}
+.fcb{width:13px;height:13px;accent-color:var(--blue-mid);flex-shrink:0;margin-top:2px;}
+
+.btn-set{
+  display:block;width:100%;
+  background:linear-gradient(135deg,var(--amber),var(--amber-btn));
+  color:#fff;border:none;border-radius:8px;
+  padding:10px;font-size:13px;font-weight:700;
+  cursor:pointer;font-family:var(--font);
+  box-shadow:0 3px 12px rgba(245,158,11,.3);
+  transition:opacity .15s,transform .15s;
+}
+.btn-set:hover{opacity:.92;transform:translateY(-1px);}
+
+/* notes */
+.note-col{width:128px;flex-shrink:0;display:flex;flex-direction:column;gap:10px;}
+.note{border-radius:9px;padding:12px 14px;font-size:12px;color:var(--gray-700);}
+.note-blue{background:var(--blue-bg);border:1px solid var(--blue-pale);}
+.note-amber{background:var(--amber-bg);border:1px solid var(--amber-border);}
+.note-ttl{font-weight:700;margin-bottom:6px;font-size:11.5px;display:flex;align-items:center;gap:4px;}
+.note-blue .note-ttl{color:var(--blue-mid);}
+.note-amber .note-ttl{color:var(--amber);}
+.note ul{padding-left:14px;display:flex;flex-direction:column;gap:3px;}
+.note li{line-height:1.5;}
+
+/* login */
+.login{
+  background:#fff;border:1px solid var(--gray-200);
+  border-radius:var(--r);padding:24px 26px;
+  text-align:center;box-shadow:var(--shadow-sm);
+}
+.login h4{font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:16px;}
+.li{
+  display:block;width:100%;
+  background:var(--gray-50);border:1.5px solid var(--gray-200);
+  border-radius:8px;padding:10px 13px;
+  font-size:13px;color:var(--gray-400);
+  font-family:var(--font);outline:none;margin-bottom:10px;
+}
+.btn-login{
+  background:linear-gradient(135deg,var(--blue),var(--blue-light));
+  color:#fff;border:none;border-radius:8px;
+  padding:10px 38px;font-size:14px;font-weight:700;
+  cursor:pointer;font-family:var(--font);
+  box-shadow:0 3px 14px rgba(29,78,216,.28);
+  transition:opacity .15s,transform .15s;
+}
+.btn-login:hover{opacity:.92;transform:translateY(-1px);}
+.reset{display:block;text-align:right;font-size:12px;color:var(--blue-mid);margin-top:9px;text-decoration:none;}
+.reset:hover{text-decoration:underline;}
+
+/* 2fa */
+.twofa{
+  background:#fff;border:1px solid var(--gray-200);
+  border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow-sm);
+}
+.twofa p{font-size:13px;color:var(--gray-600);margin-bottom:12px;line-height:1.75;}
+.pl{font-size:12.5px;font-weight:600;color:var(--gray-700);margin-bottom:8px;}
+.psegs{display:flex;align-items:center;gap:7px;}
+.pseg{
+  background:var(--gray-50);border:1.5px solid var(--gray-200);
+  border-radius:7px;padding:8px 13px;
+  font-size:14px;color:var(--gray-700);font-weight:500;
+  min-width:58px;text-align:center;
+}
+.pdash{color:var(--gray-400);font-size:16px;}
+.btn-send{
+  display:block;width:100%;margin-top:13px;
+  background:var(--gray-200);color:var(--gray-400);
+  border:none;border-radius:8px;
+  padding:10px;font-size:13px;font-weight:700;
+  cursor:not-allowed;font-family:var(--font);
+}
+
+.verify{
+  background:#fff;border:1px solid var(--gray-200);
+  border-radius:var(--r);padding:24px 26px;
+  text-align:center;box-shadow:var(--shadow-sm);
+}
+.verify h4{font-size:17px;font-weight:800;color:var(--gray-900);margin-bottom:12px;}
+.vsent{font-size:12.5px;color:var(--gray-600);margin-bottom:14px;line-height:1.65;}
+.vsent strong{color:var(--gray-800);font-weight:700;}
+.vcw{text-align:left;margin-bottom:12px;}
+.vcl{font-size:11px;color:var(--gray-500);margin-bottom:5px;font-weight:500;}
+.vci{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--gray-50);border:1.5px solid var(--gray-200);
+  border-radius:8px;padding:10px 13px;
+}
+.vci span:first-child{font-size:16px;font-weight:700;letter-spacing:.14em;color:var(--gray-800);}
+.vci .x{color:var(--gray-400);}
+.btn-verify{
+  display:block;width:100%;
+  background:linear-gradient(135deg,var(--amber),var(--amber-btn));
+  color:#fff;border:none;border-radius:8px;
+  padding:11px;font-size:14px;font-weight:700;
+  cursor:pointer;font-family:var(--font);margin-bottom:10px;
+  box-shadow:0 3px 12px rgba(245,158,11,.28);
+  transition:opacity .15s;
+}
+.btn-verify:hover{opacity:.92;}
+.resend{font-size:12px;color:var(--gray-500);}
+.resend a{color:var(--blue-mid);text-decoration:none;}
+.resend a:hover{text-decoration:underline;}
+
+/* 2fa info box */
+.info-box{
+  background:var(--blue-bg);border:1px solid var(--blue-pale);
+  border-radius:10px;padding:15px 18px;
+  font-size:13px;color:var(--gray-600);
+  margin-bottom:24px;line-height:1.8;
+}
+
+/* toc section header as link */
+.toc-grp-lbl-link{
+  display:flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:700;color:var(--blue-mid);
+  text-decoration:none;
+  margin-bottom:6px;padding:4px 4px;border-radius:6px;
+  transition:background .15s,color .15s;
+}
+.toc-grp-lbl-link::before{
+  content:'';width:3px;height:13px;
+  background:linear-gradient(var(--blue),var(--blue-light));
+  border-radius:2px;flex-shrink:0;
+}
+.toc-grp-lbl-link:hover{background:var(--blue-bg);}
+.toc-grp-lbl-link.active{background:var(--blue-bg);font-weight:700;}
+
+/* feedback */
+.feedback{margin-top:44px;padding-top:32px;border-top:1px solid var(--gray-100);}
+.feedback-inner{
+  background:linear-gradient(135deg,var(--blue-bg) 0%,#e8f0fe 100%);
+  border:1px solid var(--blue-pale);
+  border-radius:14px;
+  padding:28px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.feedback-text h3{font-size:15px;font-weight:700;color:var(--gray-900);margin-bottom:5px;}
+.feedback-text p{font-size:13px;color:var(--gray-500);line-height:1.65;}
+.feedback-btns{display:flex;gap:10px;flex-shrink:0;}
+.fb-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 20px;border-radius:9px;
+  font-size:13px;font-weight:600;
+  cursor:pointer;font-family:var(--font);
+  border:1.5px solid transparent;
+  transition:all .18s;white-space:nowrap;
+}
+.fb-btn-yes{
+  background:var(--blue-mid);color:#fff;border-color:var(--blue-mid);
+  box-shadow:0 3px 12px rgba(37,99,235,.25);
+}
+.fb-btn-yes:hover{background:var(--blue);box-shadow:0 4px 16px rgba(37,99,235,.35);transform:translateY(-1px);}
+.fb-btn-no{background:#fff;color:var(--gray-600);border-color:var(--gray-200);}
+.fb-btn-no:hover{border-color:var(--gray-400);color:var(--gray-800);transform:translateY(-1px);}
+.fb-btn svg{width:15px;height:15px;flex-shrink:0;}
+.fb-thanks{
+  display:none;align-items:center;gap:10px;
+  background:#f0fdf4;border:1px solid #bbf7d0;
+  border-radius:10px;padding:13px 18px;
+  font-size:13px;color:#166534;font-weight:600;
+}
+.fb-thanks svg{color:#16a34a;flex-shrink:0;}
+
+/* anim */
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.au{animation:up .55s ease both;}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.22s}.d4{animation-delay:.3s}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    AUTOHUNT
+    <div class="logo-sep"></div>
+    <span class="logo-sub">Help Center</span>
+  </a>
+  <nav class="header-nav">
+    <a href="#" class="hnav">新機能リリース</a>
+    <a href="#" class="hnav hnav-outline">不具合を報告する</a>
+  </nav>
+</header>
+
+<div class="hero au d1">
+  <div class="hero-dots"></div>
+  <h1>どんなことにお困りですか？</h1>
+  <div class="search-wrap">
+    <span class="s-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+    <input type="text" placeholder="単語と単語の間は半角スペースを入力してください">
+  </div>
+</div>
+
+<div class="breadcrumb au d2">
+  <a href="#">行動から探す</a><span class="bc-sep">›</span>
+  <a href="#">アカウントを開設する</a><span class="bc-sep">›</span>
+  【アカウント】アカウントを開設する
+</div>
+
+<div class="page-wrap">
+
+  <aside class="au d3">
+    <div class="s-card">
+      <div class="s-card-head">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        目次
+      </div>
+      <div class="s-card-body">
+        <div class="toc-grp">
+          <a href="#sec-1" class="toc-grp-lbl-link" data-t="sec-1">アカウントを作成する方法</a>
+          <a href="#step-email" class="toc-a" data-t="step-email">ユーザー登録メールを受信する</a>
+          <a href="#step-info"  class="toc-a" data-t="step-info">情報を入力する</a>
+          <a href="#step-login" class="toc-a" data-t="step-login">ログインする</a>
+        </div>
+        <div class="toc-grp">
+          <a href="#sec-2" class="toc-grp-lbl-link" data-t="sec-2">2要素認証を使用する場合</a>
+          <a href="#step-2fa-send"   class="toc-a" data-t="step-2fa-send">認証コードを送信する</a>
+          <a href="#step-2fa-verify" class="toc-a" data-t="step-2fa-verify">認証する</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-card">
+      <div class="help-body">
+        <div class="help-icon">
+          <svg width="17" height="17" fill="none" stroke="var(--blue-mid)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h4>お困りですか？</h4>
+        <p>ご不明点がある場合はお気軽にお問い合わせください。</p>
+        <a href="#" class="btn-contact">お問い合わせ</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="article au d4">
+
+      <span class="a-tag">
+        <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/></svg>
+        アカウント
+      </span>
+
+      <h1 class="a-title">【アカウント】アカウントを開設する</h1>
+
+      <div class="a-meta">
+        <div class="m-item">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          最終更新日：May 20, 2024
+        </div>
+        <div class="m-item">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          印刷
+        </div>
+      </div>
+
+      <p class="a-lead">新規にアカウントを開設する方法を説明します。</p>
+
+      <!-- SECTION 1 -->
+      <div class="sec" id="sec-1">
+        <div class="sec-head">
+          <div class="sec-num">1</div>
+          <h2>アカウントを作成する方法</h2>
+        </div>
+
+        <div class="step" id="step-email">
+          <div>
+            <div class="step-lbl"><div class="step-n">1</div><h3>ユーザー登録メールを受信する</h3></div>
+            <p class="step-txt">新規ユーザー登録に関するメールが申し込みフォームに入力した担当者様のメールアドレス宛に送信されますので、<strong>【ユーザー登録を進める】</strong>をクリックします。</p>
+          </div>
+          <div>
+            <div class="mock">
+              <div class="mock-bar">
+                <div class="dots"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#ffbd2e"></div><div class="dot" style="background:#28ca41"></div></div>
+                AUTO HUNT ユーザー登録リンクについて
+              </div>
+              <div class="mock-body">
+                <p>お世話になります。<br>この度はAUTO HUNTにお申し込みいただき、ありがとうございます。<br>下記ボタンをクリックして、ユーザー登録を進めてください。</p>
+                <a href="#" class="email-cta">ユーザー登録を進める</a>
+                <p class="enote">※このメールに心当たりがない場合は、破棄していただくか、リンクをクリックせずにそのまま削除してください。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <div class="step" id="step-info">
+          <div>
+            <div class="step-lbl"><div class="step-n">2</div><h3>情報を入力する</h3></div>
+            <p class="step-txt">次の画面が表示されますので、名前や勤務先情報を含む必須項目を入力し、パスワードを設定します。</p>
+            <div style="height:15px"></div>
+            <div class="sub">
+              <div class="sub-lbl"><div class="step-n">3</div><h3 style="font-size:14px;font-weight:700;color:var(--gray-900)">プライバシーポリシーに同意する</h3></div>
+              <p class="sub-txt">プライバシーポリシーおよび利用規約に同意します。</p>
+            </div>
+            <div class="sub">
+              <div class="sub-lbl"><div class="step-n">4</div><h3 style="font-size:14px;font-weight:700;color:var(--gray-900)">設定する</h3></div>
+              <p class="sub-txt">【設定する】を押します。</p>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;gap:11px;align-items:flex-start;">
+              <div class="fmock" style="flex:1;min-width:0">
+                <div class="fmock-head"><h4>AUTOHUNTへようこそ</h4></div>
+                <div class="fmock-body">
+                  <div class="fg"><div class="fl">あなたの名字（姓）を教えて下さい</div><div class="fi"><span>佐藤</span><span class="x">×</span></div></div>
+                  <div class="fg"><div class="fl">あなたの名前（名）を教えて下さい</div><div class="fi"><span>泰秀</span><span class="x">×</span></div></div>
+                  <div class="fg"><div class="fl">パスワード</div><div class="fi"><span style="letter-spacing:.1em">••••••••</span><span style="color:var(--gray-400)">👁</span></div></div>
+                  <div class="fg"><div class="fl">パスワードの確認</div><div class="fi"><span style="letter-spacing:.1em">••••••••</span><span style="color:var(--gray-400)">👁</span></div></div>
+                  <div class="val-box">
+                    <div class="vl"><span class="ck">✅</span>パスワードは8文字以上でなければなりません。</div>
+                    <div class="vl"><span class="ck">✅</span>パスワードには英字と数字の両方を含める必要があります。</div>
+                    <div class="vl"><span class="ck">✅</span>確認済みのパスワードが一致しました。</div>
+                  </div>
+                  <div class="fa"><input type="checkbox" class="fcb" checked><span><a href="#">プライバシーポリシー</a> 並びに <a href="#">利用規約</a> に同意する</span></div>
+                  <button class="btn-set">設定する</button>
+                </div>
+              </div>
+              <div class="note-col">
+                <div class="note note-blue">
+                  <div class="note-ttl"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>パスワードの条件</div>
+                  <ul><li>8文字以上であること</li><li>英字と数字の両方を含むこと</li><li>確認用パスワードと一致すること</li></ul>
+                </div>
+                <div class="note note-amber">
+                  <div class="note-ttl">📝 メモ</div>
+                  プライバシーポリシーと利用規約を必ず確認のうえ、同意してください。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <div class="step" id="step-login">
+          <div>
+            <div class="step-lbl"><div class="step-n">5</div><h3>ログインする</h3></div>
+            <p class="step-txt">ログイン画面が開きますので、メールアドレスとパスワードを入力し【ログイン】を押します。</p>
+          </div>
+          <div>
+            <div class="login">
+              <h4>ログイン</h4>
+              <input class="li" type="text" placeholder="メールアドレス" readonly>
+              <input class="li" type="password" placeholder="パスワード" readonly>
+              <button class="btn-login">ログイン</button>
+              <a href="#" class="reset">パスワードをリセット</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div class="sec" id="sec-2">
+        <div class="sec-head">
+          <div class="sec-num">2</div>
+          <h2>2要素認証を使用する場合</h2>
+        </div>
+
+        <div class="info-box">
+          初期設定のあとに電話番号の入力と認証コードの入力を求められます。2要素認証を設定している場合はログインの度に入力を求められます。セキュリティ関連など特別な事情がある場合に2要素認証を有効にした新規アカウント作成のメールをお送りしています。
+        </div>
+
+        <div class="step" id="step-2fa-send">
+          <div>
+            <div class="step-lbl"><div class="step-n">1</div><h3>認証コードを送信する</h3></div>
+            <p class="step-txt">電話番号を入力して認証コードを送信してください。</p>
+          </div>
+          <div>
+            <div class="twofa">
+              <p>2要素認証用の電話番号を入力して認証コードを送信してください。</p>
+              <div class="pl">電話番号：</div>
+              <div class="psegs">
+                <div class="pseg">090</div><span class="pdash">—</span>
+                <div class="pseg">1234</div><span class="pdash">—</span>
+                <div class="pseg">5678</div>
+              </div>
+              <button class="btn-send">認証コードを送信する</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="div">
+
+        <div class="step" id="step-2fa-verify">
+          <div>
+            <div class="step-lbl"><div class="step-n">2</div><h3>認証する</h3></div>
+            <p class="step-txt">送信された認証コードを入力して認証します。</p>
+          </div>
+          <div>
+            <div class="verify">
+              <h4>ログイン</h4>
+              <p class="vsent"><strong>+81*****8618</strong> に6桁の認証コードを送信しました。</p>
+              <div class="vcw">
+                <div class="vcl">認証コード</div>
+                <div class="vci"><span>0 9 1 5 5 3</span><span class="x">×</span></div>
+              </div>
+              <button class="btn-verify">認証する</button>
+              <p class="resend">認証コードが届きませんか？ <a href="#">認証コードを再送する</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feedback">
+        <div class="feedback-inner" id="fb-main">
+          <div class="feedback-text">
+            <h3>この記事は役に立ちましたか？</h3>
+            <p>フィードバックはコンテンツの改善に役立てられます。</p>
+          </div>
+          <div class="feedback-btns">
+            <button class="fb-btn fb-btn-yes" onclick="submitFeedback(true)">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/><path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg>
+              役に立った
+            </button>
+            <button class="fb-btn fb-btn-no" onclick="submitFeedback(false)">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 003 3l4-9V2H5.72a2 2 0 00-2 1.7l-1.38 9a2 2 0 002 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0122 4v7a2.31 2.31 0 01-2.33 2H17"/></svg>
+              改善が必要
+            </button>
+          </div>
+        </div>
+        <div class="fb-thanks" id="fb-thanks">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          フィードバックを送信しました。ありがとうございます！
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// progress bar
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const s=document.documentElement;
+  prog.style.width=(s.scrollTop/(s.scrollHeight-s.clientHeight)*100)+'%';
+},{passive:true});
+
+// step reveal
+const steps=document.querySelectorAll('.step');
+const sObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:0.1});
+steps.forEach(s=>sObs.observe(s));
+
+// active toc — covers both section headers and steps
+const allLinks=document.querySelectorAll('.toc-a, .toc-grp-lbl-link');
+const allIds=Array.from(allLinks).map(l=>l.dataset.t);
+const allEls=allIds.map(id=>document.getElementById(id)).filter(Boolean);
+const tObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      allLinks.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`[data-t="${e.target.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+},{rootMargin:'-15% 0px -70% 0px'});
+allEls.forEach(s=>tObs.observe(s));
+
+// feedback
+function submitFeedback(helpful){
+  document.getElementById('fb-main').style.display='none';
+  const t=document.getElementById('fb-thanks');
+  t.style.display='flex';
+}
+</script>
+</body>
+</html>
